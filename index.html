@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Red 💗</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #ffd6e0, #ffc2d1, #ffe5ec);
+  font-family: 'Georgia', serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* HEART SCREEN */
+
+.opening-screen {
+  text-align: center;
+  cursor: pointer;
+}
+
+.big-heart {
+  font-size: 120px;
+  animation: pulse 1.5s infinite;
+}
+
+.tap-text {
+  font-size: 20px;
+  margin-top: 10px;
+  color: #c9184a;
+  animation: fadeInOut 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+/* LETTER */
+
+.letter {
+  display: none;
+  background: #fff0f5;
+  width: 700px;
+  max-width: 90%;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: appear 1.2s ease forwards;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+  text-align: center;
+  color: #c9184a;
+}
+
+p {
+  font-size: 1.1em;
+  line-height: 1.8;
+  color: #5a2a2a;
+  margin-bottom: 18px;
+}
+
+.ps {
+  margin-top: 20px;
+  font-style: italic;
+  color: #9d4edd;
+}
+
+/* Floating Hearts */
+
+.floating-heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatUp 6s linear forwards;
+  opacity: 0.6;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+  30% { opacity: 1; }
+  100% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="opening-screen" onclick="openLetter()" id="opening">
+  <div class="big-heart">💗</div>
+  <div class="tap-text">Tap to Open</div>
+</div>
+
+<div class="letter" id="letter">
+
+<h1>Happy Valentine’s Day Red! 💗</h1>
+
+<p>
+I just want to say thank you for everything you’ve done for me. For all the effort you’ve put in, 
+for the patience you’ve shown, and for choosing to stay and try. I see it, and I appreciate it more than you know.
+</p>
+
+<p>
+I know things are complicated right now, and I’m sorry that we can’t freely be seen in public. 
+It isn’t easy, and I hope you understand that I’m not doing this because I am ashamed of you, 
+I just don’t want to add more commotion to the issue. It is also best to protect both of us 
+and keep things peaceful while everything is being sorted out. Eventually things will naturally fall into place 
+but for now, we just need to take this time to work on ourselves and especially to become better individually.
+</p>
+
+<p>
+I’m not asking you to be someone else. I just hope you continue becoming the best version of yourself 
+so you can be more steady and more secure. I truly believe that you’re capable of that and I want you to know 
+that I’m also working on myself and putting in effort too. If I can support you or help you grow in any way, I will.  
+I want this to be something we both improve on, so we can slowly rebuild and form a stronger trust for both of us.
+</p>
+
+<p>
+I’m still here, choosing to stay and support you. My trust is still healing, and sometimes I may still have small doubts, 
+but I’m choosing to believe in you. Just keep being honest with me like I will with you. 
+I really hope we both take care of the trust we’re slowly rebuilding and protect it this time. 
+Let’s just take this one step at a time. Okayy? ☺️
+</p>
+
+<p class="ps">
+P.S. Your gift is still in transit huhuuu. Sorry, I cannot give you much today hehe. 
+Also I was going to write this letter but you might not be able to read it if I do soo yeah 🥹
+</p>
+
+</div>
+
+<script>
+function openLetter() {
+  document.getElementById("opening").style.display = "none";
+  document.body.style.overflow = "auto";
+  document.getElementById("letter").style.display = "block";
+}
+
+// floating hearts animation
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("floating-heart");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}, 500);
+</script>
+
+</body>
+</html>
